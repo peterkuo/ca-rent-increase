@@ -3,7 +3,7 @@
 > **發布狀態：待 GH 發布員統一建倉發布**
 > - **目標遠端**：`peterkuo/ca-rent-increase`（公開儲存庫，GitHub Pages `main` 根目錄，正式網址 `https://peterkuo.github.io/ca-rent-increase/`）
 > - **地區分類**：**(A) 硬法規／硬格式地區限定 App**，地區代碼 `CA`，公開清單須標記 **`data-region="CA"`**
-> - **當前版本**：`v001 · Beta`
+> - **當前版本**：`v002 · Beta`
 
 ## 施工前查核與適用條件
 
@@ -83,3 +83,9 @@ node tools/smoke.mjs
 - **正式網址**：https://peterkuo.github.io/ca-rent-increase/
 - **發布版號**：v001
 - **公關佇列**：已透過 `publish-app.mjs ca-rent-increase --sync --queue` 投遞至 `webApps` 待合批收錄。
+
+## Wave 2 修繕紀錄（v002）
+- 修復 `rules.js` 漲幅百分比少乘 100 之 Bug（`$2000→$2042` 由誤顯 `+0.02%` 修正為 `+2.10%`），並於 `tools/verify.mjs` 補上 `increaseDollar` / `increasePct` 斷言。
+- 補上全域 `[hidden] { display: none !important; }`（R105）與 `#toast:not(:popover-open):not(.show) { display: none; }`（R154）。
+- 於「？」說明彈窗 `<footer>`（`<!-- web:install -->` 之外）補上 R110 `#moreApps` 連結，同步補齊 `en` / `fr` `moreApps` 字串，並更新 `tools/history.mjs` 與 `tools/verify.mjs` 白名單。
+- 升版至 `v002`、重建 `offline.html`、封存 `history/v001.html`；`verify.mjs` 21/21、`stability-lint` 0 error、`stability-smoke` 通過。

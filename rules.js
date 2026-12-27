@@ -132,7 +132,7 @@ function evaluateRentCheck(rawInput) {
   const validAmounts = Number.isFinite(currentRent) && currentRent > 0 && Number.isFinite(proposedRent) && proposedRent >= 0;
 
   const increaseDollar = validAmounts ? roundCents(proposedRent - currentRent) : 0;
-  const increasePct = validAmounts ? roundCents(((proposedRent - currentRent) / currentRent) * 10000) / 10000 : 0;
+  const increasePct = validAmounts ? roundCents(((proposedRent - currentRent) / currentRent) * 100) : 0;
   const maxLegalRent = validAmounts ? maxAllowableRent(currentRent, gInfo.rate, province) : 0;
   const overageDollar = validAmounts ? roundCents(proposedRent - maxLegalRent) : 0;
 

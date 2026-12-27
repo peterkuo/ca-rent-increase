@@ -43,6 +43,7 @@
   :root { --top-gap: 24px; }
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
   margin: 0;
   padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap)) max(14px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
@@ -589,6 +590,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   pointer-events: none;
   transition: opacity 0.18s ease;
 }
+#toast:not(:popover-open):not(.show) { display: none; }
 #toast:popover-open, #toast.show {
   opacity: 1;
   pointer-events: auto;
@@ -864,6 +866,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
     <footer>
       <p data-text="author"></p>
       <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
         <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=ca-rent-increase&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
         <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
 
@@ -895,7 +898,7 @@ SOFTWARE.</pre></details>
     <button id="toastUndo" type="button" hidden data-text="undoAction">Undo</button>
   </div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -1030,6 +1033,7 @@ const messages = {
     "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
     "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
     "feedback": "Report issue / suggestion / wish",
+    "moreApps": "More apps by TaiOne ↗",
     "checkUpdate": "Check for updates and install",
     "checking": "Checking…",
     "latest": "Already up to date.",
@@ -1164,6 +1168,7 @@ const messages = {
     "fixedVersion": "Le fichier HTML ne se met jamais à jour automatiquement, même en ligne. Téléchargez-le à nouveau pour obtenir une version plus récente.",
     "author": "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
     "feedback": "Signaler un bug / suggestion / idée",
+    "moreApps": "Plus d’apps de TaiOne ↗",
     "checkUpdate": "Rechercher et installer les mises à jour",
     "checking": "Vérification…",
     "latest": "La version est à jour.",
@@ -1320,7 +1325,7 @@ function evaluateRentCheck(rawInput) {
   const validAmounts = Number.isFinite(currentRent) && currentRent > 0 && Number.isFinite(proposedRent) && proposedRent >= 0;
 
   const increaseDollar = validAmounts ? roundCents(proposedRent - currentRent) : 0;
-  const increasePct = validAmounts ? roundCents(((proposedRent - currentRent) / currentRent) * 10000) / 10000 : 0;
+  const increasePct = validAmounts ? roundCents(((proposedRent - currentRent) / currentRent) * 100) : 0;
   const maxLegalRent = validAmounts ? maxAllowableRent(currentRent, gInfo.rate, province) : 0;
   const overageDollar = validAmounts ? roundCents(proposedRent - maxLegalRent) : 0;
 
