@@ -2,7 +2,6 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { extname } from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { isAllowedPreviewFile } from './preview.mjs';
 
 const types = {
@@ -44,6 +43,9 @@ async function checkRemoteUrl(baseUrl) {
 
 async function attachListenerTracker(page) {
   await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', { value: undefined });
+    window.__testCopies = [];
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.__testCopies.push(text); } } });
     window.__smokeWired = new WeakSet();
     const orig = EventTarget.prototype.addEventListener;
     EventTarget.prototype.addEventListener = function (type, listener, options) {
@@ -172,6 +174,9 @@ async function checkVisibleButtonsLiveness(page, failures, label = 'liveness') {
 
 async function checkCoreWorkflow(page, failures) {
   await page.click('#provBC');
+  // The default year advances, so pin the year for this reference case.
+  await page.click('#yr2026');
+  if (await page.locator('#yr2026').getAttribute('aria-pressed') !== 'true') failures.push('[workflow] BC year did not change');
   const bcRate = await page.locator('#metricGuidelineVal').textContent();
   if (!bcRate?.includes('2.3%')) failures.push(`[workflow] expected BC 2.3% rate, got "${bcRate}"`);
 
@@ -276,12 +281,14 @@ async function runBrowserSmoke() {
     }
 
     const offlinePath = new URL('../offline.html', import.meta.url);
-    if (existsSync(offlinePath)) {
+    if (!existsSync(offlinePath)) failures.push('[offline] missing offline.html');
+    else {
       const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
       await attachListenerTracker(page);
       page.on('console', msg => { if (msg.type() === 'error') failures.push(`[offline] console.error: ${msg.text()}`); });
       page.on('pageerror', err => failures.push(`[offline] pageerror: ${err.message}`));
-      await page.goto(pathToFileURL(offlinePath).href, { waitUntil: 'load' });
+      await page.goto(offlinePath.href, { waitUntil: 'load' });
+      if (page.url() !== offlinePath.href) failures.push('[offline] unexpected document URL');
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
       if (overflow) failures.push('[offline] horizontal overflow detected');
       await checkVisibleButtonsLiveness(page, failures, 'offline-liveness');
