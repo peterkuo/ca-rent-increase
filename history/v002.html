@@ -1,0 +1,2087 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Canada Rent Cap Check — Verify Ontario, BC, and Quebec annual rent increase guidelines, exemptions, and 90-day / 3-month notice rules 100% locally.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Canada Rent Cap Check">
+  <meta property="og:description" content="Verify Ontario, BC, and Quebec annual rent increase guidelines, exemptions, and written notice rules offline in your browser.">
+  <title>Canada Rent Cap Check</title>
+  <meta name="robots" content="noindex">
+  <style>
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --ink: #2c382f;
+  --ink-soft: #59655c;
+  --accent: #345747;
+  --accent-ink: #ffffff;
+  --line: #dcd9ce;
+  --chip: #eae7dc;
+  --pass-bg: #e7f2eb;
+  --pass-ink: #1e5638;
+  --caution-bg: #fbf2de;
+  --caution-ink: #7d4a08;
+  --fail-bg: #fbe9e7;
+  --fail-ink: #8c241b;
+  --exempt-bg: #e8eff3;
+  --exempt-ink: #224d66;
+  --radius: 12px;
+  --tap-min: 44px;
+  --top-gap: 40px;
+  font: 100%/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(32px, 4.5svh, 56px); }
+}
+@media (max-height: 500px) {
+  :root { --top-gap: 24px; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap)) max(14px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  justify-items: center;
+}
+main {
+  width: min(100%, 66rem);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  min-width: 0;
+}
+.brand strong {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.brand small {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  user-select: text;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+button, select, input, #offline {
+  font: inherit;
+  color: inherit;
+  border-radius: var(--radius);
+}
+button, select, #offline {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border: 1px solid transparent;
+  background: var(--chip);
+  padding: 8px 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:active { filter: brightness(0.92); }
+:focus-visible { outline: 3px solid #246454; outline-offset: 2px; }
+#language {
+  min-width: max(7.4rem, 112px);
+  max-width: 100%;
+  white-space: nowrap;
+  border-color: var(--line);
+  background: var(--surface);
+}
+#help {
+  font-weight: 700;
+  width: 44px;
+  padding: 0;
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.intro-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.intro-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.region-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.subtitle {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+}
+.presets-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.presets-label {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-inline-end: 2px;
+}
+.chip {
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.chip:hover { border-color: var(--accent); }
+
+.crash-banner {
+  background: var(--fail-bg);
+  color: var(--fail-ink);
+  border: 1px solid #e4b5b0;
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.crash-banner[hidden] { display: none; }
+.crash-banner p { margin: 0; }
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (min-width: 860px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.card-head h1, .card-head h2 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  padding: 6px 12px;
+}
+
+.field-group, .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.field-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.seg-btn {
+  min-height: var(--tap-min);
+  padding: 8px 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  text-align: center;
+  line-height: 1.25;
+}
+.seg-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.rent-grid, .dates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+}
+.money-input {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #ffffff;
+  min-height: var(--tap-min);
+  padding-inline: 10px;
+}
+.money-input:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px #34574724;
+}
+.money-input .prefix {
+  color: var(--ink-soft);
+  font-weight: 600;
+  margin-inline-end: 6px;
+}
+.money-input input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 8px 0;
+  min-height: 42px;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+.money-input input:focus { outline: none; }
+
+input[type="date"], .province-fields select {
+  width: 100%;
+  min-height: var(--tap-min);
+  border: 1px solid var(--line);
+  background: #ffffff;
+  padding: 8px 10px;
+  font-variant-numeric: tabular-nums;
+}
+.province-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.province-fields[hidden] { display: none; }
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap-min);
+  padding: 6px 10px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.checkbox-field[hidden] { display: none; }
+.checkbox-field input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.inline-helper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.btn-subtle {
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.mono-hint {
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.status-pill {
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+.status-pass { background: var(--pass-bg); color: var(--pass-ink); }
+.status-fail { background: var(--fail-bg); color: var(--fail-ink); }
+.status-caution { background: var(--caution-bg); color: var(--caution-ink); }
+.status-exempt { background: var(--exempt-bg); color: var(--exempt-ink); }
+.status-pending { background: var(--chip); color: var(--ink-soft); }
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.metric {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.metric-label {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.metric-val {
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.detail-box {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.detail-box h3 {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+.detail-box p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.sub-note {
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+.sub-note[hidden] { display: none; }
+.steps-list {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.9rem;
+}
+
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+}
+.action-bar button {
+  flex: 1 1 140px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.btn-secondary {
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.disclaimer-box, .dialog-disclaimer {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 11px 13px;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+.disclaimer-box strong, .dialog-disclaimer strong {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.disclaimer-box p, .dialog-disclaimer p {
+  margin: 3px 0 0;
+}
+.sources-note { font-weight: 500; }
+
+dialog {
+  color: inherit;
+  width: min(92vw, 31rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+dialog::backdrop { background: #262d294d; }
+dialog form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+dialog h2 { margin: 0; }
+dialog h3 { margin: 1rem 0 0.35rem; font-size: 0.98rem; }
+dialog p { margin-top: 0.35rem; font-size: 0.94rem; }
+.dialog-section { margin-bottom: 1rem; }
+
+#offline {
+  display: block;
+  margin-top: 1rem;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+}
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  font-size: 0.92rem;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+.footer-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+footer a, summary { color: var(--accent); cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+#update[hidden] { display: none; }
+#update {
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--chip);
+  overflow-wrap: anywhere;
+}
+#update:disabled { opacity: 0.6; }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.94rem; }
+#offline { overflow-wrap: anywhere; }
+
+#versions {
+  margin-block: 1rem;
+  border-block: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+#versions summary {
+  display: list-item;
+  margin: 0;
+  padding-block: 12px;
+  min-height: 46px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#versions[open] { padding-bottom: 10px; }
+#versions p { margin: 6px 0 12px; font-size: 0.94rem; line-height: 1.5; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.85rem; color: var(--ink-soft); }
+#pastVersions a, #allVersions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  color: inherit;
+  background: var(--chip);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 12px;
+  min-width: 48px;
+  min-height: 44px;
+  text-align: center;
+  touch-action: manipulation;
+}
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word; }
+#allVersions { width: 100%; margin-top: 4px; cursor: pointer; }
+#versions [hidden] { display: none; }
+#versions :focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+#pastVersions a:active { opacity: 0.72; }
+
+#toast {
+  position: fixed;
+  inset: auto auto calc(env(safe-area-inset-bottom, 0px) + 18px) 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.92rem;
+  max-width: min(92vw, 26rem);
+  box-shadow: 0 6px 20px #0003;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+#toast:not(:popover-open):not(.show) { display: none; }
+#toast:popover-open, #toast.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+#toastUndo {
+  min-height: 36px;
+  min-width: 44px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ffffff26;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+#toastUndo[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <strong dir="ltr" data-text="appName">Canada Rent Cap</strong>
+        <small id="version" dir="ltr"></small>
+      </div>
+      <div class="header-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help &amp; Rules" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <section class="intro-bar" aria-label="Overview">
+      <div class="intro-copy">
+        <span class="region-pill" dir="ltr" data-text="regionBadge">CA · ON · BC · QC</span>
+        <p class="subtitle" data-text="subtitle">Check provincial rent increase guidelines, exemptions &amp; written notice rules.</p>
+      </div>
+      <div class="presets-row" role="group" aria-label="Examples">
+        <span class="presets-label" data-text="presetsLabel">Load example</span>
+        <button id="presetOnCtrl" type="button" class="chip" data-text="presetOnCtrl">ON · Controlled</button>
+        <button id="presetOnExempt" type="button" class="chip" data-text="presetOnExempt">ON · Post-2018</button>
+        <button id="presetBc" type="button" class="chip" data-text="presetBc">BC · RTB-7</button>
+        <button id="presetQc" type="button" class="chip" data-text="presetQc">QC · TAL / Sec. F</button>
+      </div>
+    </section>
+
+    <div id="crashFallback" class="crash-banner" hidden role="alert">
+      <p>Unexpected rendering issue. Your calculation data stays on this device.</p>
+      <button id="recoverBtn" type="button">Reset &amp; Reload</button>
+    </div>
+
+    <div class="workspace">
+      <section class="card inputs-card" aria-labelledby="inputsHeading">
+        <div class="card-head">
+          <h1 id="inputsHeading" data-text="inputsTitle">Tenancy Details</h1>
+          <button id="reset" type="button" class="btn-ghost" data-text="clear">Reset</button>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label" data-text="provinceLabel">Province</span>
+          <div class="segmented" role="group" aria-label="Province">
+            <button id="provON" type="button" class="seg-btn" data-prov="ON" aria-pressed="true" data-text="provON">Ontario (ON)</button>
+            <button id="provBC" type="button" class="seg-btn" data-prov="BC" aria-pressed="false" data-text="provBC">British Columbia (BC)</button>
+            <button id="provQC" type="button" class="seg-btn" data-prov="QC" aria-pressed="false" data-text="provQC">Quebec (QC)</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label" data-text="yearLabel">Increase Year</span>
+          <div class="segmented segmented-3" role="group" aria-label="Increase Year">
+            <button id="yr2025" type="button" class="seg-btn" data-year="2025" aria-pressed="false">2025</button>
+            <button id="yr2026" type="button" class="seg-btn" data-year="2026" aria-pressed="true">2026</button>
+            <button id="yr2027" type="button" class="seg-btn" data-year="2027" aria-pressed="false">2027</button>
+          </div>
+        </div>
+
+        <div class="rent-grid">
+          <label class="field" for="currentRent">
+            <span class="field-label" data-text="currentRentLabel">Current Monthly Rent (CAD)</span>
+            <div class="money-input">
+              <span class="prefix" aria-hidden="true">$</span>
+              <input id="currentRent" type="number" min="0" step="0.01" inputmode="decimal" value="2000">
+            </div>
+          </label>
+
+          <label class="field" for="proposedRent">
+            <span class="field-label" data-text="proposedRentLabel">Proposed Monthly Rent (CAD)</span>
+            <div class="money-input">
+              <span class="prefix" aria-hidden="true">$</span>
+              <input id="proposedRent" type="number" min="0" step="0.01" inputmode="decimal" value="2042">
+            </div>
+          </label>
+        </div>
+
+        <div class="inline-helper">
+          <button id="fillMax" type="button" class="btn-subtle" data-text="fillMaxRent">Use max guideline</button>
+          <span id="maxRentHint" class="mono-hint" dir="ltr"></span>
+        </div>
+
+        <div id="onFields" class="province-fields">
+          <label class="field" for="onOccupancy">
+            <span class="field-label" data-text="onOccupancyLabel">Unit first occupied (residential)</span>
+            <select id="onOccupancy">
+              <option value="pre2018" data-text="onPre2018">On or before Nov 15, 2018 (Guideline applies)</option>
+              <option value="post2018" data-text="onPost2018">After Nov 15, 2018 (Guideline exempt)</option>
+              <option value="other_exempt" data-text="onOtherExempt">Social / RGI / care home (Exempt)</option>
+            </select>
+          </label>
+
+          <label class="field" for="onForm">
+            <span class="field-label" data-text="onFormLabel">Written notice form</span>
+            <select id="onForm">
+              <option value="N1" data-text="onFormN1">Official Form N1 (or N2 if exempt)</option>
+              <option value="informal" data-text="onFormInformal">Email / text / informal letter</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="bcFields" class="province-fields" hidden>
+          <label class="field" for="bcTenancy">
+            <span class="field-label" data-text="bcTenancyLabel">Tenancy type</span>
+            <select id="bcTenancy">
+              <option value="standard" data-text="bcStandard">Standard residential tenancy (Cap applies)</option>
+              <option value="exempt" data-text="bcExempt">Non-profit RGI / Co-op / assisted living (Exempt)</option>
+            </select>
+          </label>
+
+          <label class="field" for="bcForm">
+            <span class="field-label" data-text="bcFormLabel">Written notice form</span>
+            <select id="bcForm">
+              <option value="RTB-7" data-text="bcFormRtb7">Official Form RTB-7</option>
+              <option value="informal" data-text="bcFormInformal">Text / email / verbal notice</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="qcFields" class="province-fields" hidden>
+          <label class="field" for="qcSectionF">
+            <span class="field-label" data-text="qcSectionFLabel">Building rental history</span>
+            <select id="qcSectionF">
+              <option value="standard" data-text="qcStandard">Over 5 years (TAL rent-fixing applies)</option>
+              <option value="section_f" data-text="qcSectionF">5 years or less — Section F checked</option>
+            </select>
+          </label>
+
+          <label id="qcDisclosedWrap" class="checkbox-field" for="qcMaxDisclosed" hidden>
+            <input id="qcMaxDisclosed" type="checkbox" checked>
+            <span data-text="qcDisclosedLabel">Section F max rent disclosed in lease (Bill 31)</span>
+          </label>
+
+          <label class="field" for="qcLeaseTerm">
+            <span class="field-label" data-text="qcLeaseTermLabel">Lease duration</span>
+            <select id="qcLeaseTerm">
+              <option value="12_plus" data-text="qcTerm12">12 months or longer</option>
+              <option value="under_12" data-text="qcTermUnder12">Under 12 months / indeterminate</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="dates-grid">
+          <label class="field" for="noticeDate">
+            <span class="field-label" data-text="noticeDateLabel">Notice Given / Received Date</span>
+            <input id="noticeDate" type="date" value="2026-03-15">
+          </label>
+
+          <label class="field" for="effectiveDate">
+            <span class="field-label" data-text="effectiveDateLabel">Proposed Effective / Renewal Date</span>
+            <input id="effectiveDate" type="date" value="2026-07-01">
+          </label>
+
+          <label id="lastIncreaseWrap" class="field" for="lastIncreaseDate">
+            <span class="field-label" data-text="lastIncreaseLabel">Last Increase or Move-in Date (Optional)</span>
+            <input id="lastIncreaseDate" type="date" value="">
+          </label>
+        </div>
+      </section>
+
+      <section class="card verdict-card" aria-labelledby="verdictHeading" aria-live="polite">
+        <div class="card-head">
+          <h2 id="verdictHeading" data-text="verdictTitle">Compliance Check</h2>
+          <span id="statusBadge" class="status-pill status-pass" data-text="statusPass">Within Guideline &amp; Notice Rules</span>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric">
+            <span class="metric-label" data-text="metricProposed">Proposed Increase</span>
+            <output id="metricProposedVal" class="metric-val" dir="ltr">+$42.00 (+2.10%)</output>
+          </div>
+          <div class="metric">
+            <span class="metric-label" data-text="metricGuideline">Guideline / Benchmark</span>
+            <output id="metricGuidelineVal" class="metric-val" dir="ltr">2.1% · $2,042.00</output>
+          </div>
+          <div class="metric">
+            <span class="metric-label" data-text="metricLeadTime">Notice Lead Time</span>
+            <output id="metricLeadVal" class="metric-val" dir="ltr">108 days</output>
+          </div>
+          <div class="metric">
+            <span class="metric-label" data-text="metricDeadline">Key Notice Deadline</span>
+            <output id="metricDeadlineVal" class="metric-val" dir="ltr">2026-04-02</output>
+          </div>
+        </div>
+
+        <div class="detail-box">
+          <h3 data-text="capSectionTitle">1. Rent Cap &amp; Exemption</h3>
+          <p id="capDetail"></p>
+        </div>
+
+        <div class="detail-box">
+          <h3 data-text="noticeSectionTitle">2. Written Notice &amp; Timing</h3>
+          <p id="noticeDetail"></p>
+          <p id="intervalDetail" class="sub-note" hidden></p>
+        </div>
+
+        <div class="detail-box">
+          <h3 data-text="nextStepsTitle">Practical Next Steps</h3>
+          <ul id="nextStepsList" class="steps-list"></ul>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummary" type="button" class="btn-primary">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <rect x="7" y="7" width="10" height="10" rx="2"></rect>
+              <path d="M5 13H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span data-text="copySummary">Copy Summary</span>
+          </button>
+          <button id="shareLink" type="button" class="btn-secondary">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="15" cy="5" r="2.2"></circle>
+              <circle cx="5" cy="10" r="2.2"></circle>
+              <circle cx="15" cy="15" r="2.2"></circle>
+              <path d="M7 9l6-3M7 11l6 3"></path>
+            </svg>
+            <span data-text="shareLink">Share Link</span>
+          </button>
+        </div>
+
+        <aside class="disclaimer-box">
+          <strong data-text="disclaimerTitle">Reference Estimate Only — Not Legal Advice</strong>
+          <p data-text="disclaimerBody"></p>
+          <p class="sources-note" data-text="sourcesLabel"></p>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Rules</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <div class="dialog-section">
+      <h3 data-text="guideTitle">How It Works &amp; Legal Notes</h3>
+      <p><strong data-text="guideStep1Lead"></strong> <span data-text="guideStep1Body"></span></p>
+      <p><strong data-text="guideStep2Lead"></strong> <span data-text="guideStep2Body"></span></p>
+      <p><strong data-text="guideStep3Lead"></strong> <span data-text="guideStep3Body"></span></p>
+      <div class="dialog-disclaimer">
+        <strong data-text="disclaimerTitle"></strong>
+        <p data-text="disclaimerBody"></p>
+        <p data-text="sourcesLabel"></p>
+      </div>
+    </div>
+
+    <p data-text="fixedVersion"></p>
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=ca-rent-increase&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastMsg"></span>
+    <button id="toastUndo" type="button" hidden data-text="undoAction">Undo</button>
+  </div>
+<script>
+const RELEASE = 'v002';
+</script>
+<script>
+'use strict';
+
+// Region-locked (CA) Beta UI: Canadian English (en) and Canadian French (fr).
+const messages = {
+  "en": {
+    "name": "English (Canada)",
+    "appName": "Canada Rent Cap",
+    "regionBadge": "CA · ON · BC · QC",
+    "subtitle": "Check provincial rent increase guidelines, exemptions & written notice rules.",
+    "presetsLabel": "Load example",
+    "presetOnCtrl": "ON · Controlled",
+    "presetOnExempt": "ON · Post-2018",
+    "presetBc": "BC · RTB-7",
+    "presetQc": "QC · TAL / Sec. F",
+    "inputsTitle": "Tenancy Details",
+    "provinceLabel": "Province",
+    "provON": "Ontario (ON)",
+    "provBC": "British Columbia (BC)",
+    "provQC": "Quebec (QC)",
+    "yearLabel": "Increase Year",
+    "currentRentLabel": "Current Monthly Rent (CAD)",
+    "proposedRentLabel": "Proposed Monthly Rent (CAD)",
+    "fillMaxRent": "Use max guideline",
+    "onOccupancyLabel": "Unit first occupied (residential)",
+    "onPre2018": "On or before Nov 15, 2018 (Guideline applies)",
+    "onPost2018": "After Nov 15, 2018 (Guideline exempt)",
+    "onOtherExempt": "Social / RGI / care home (Exempt)",
+    "onFormLabel": "Written notice form",
+    "onFormN1": "Official Form N1 (or N2 if exempt)",
+    "onFormInformal": "Email / text / informal letter",
+    "bcTenancyLabel": "Tenancy type",
+    "bcStandard": "Standard residential tenancy (Cap applies)",
+    "bcExempt": "Non-profit RGI / Co-op / assisted living (Exempt)",
+    "bcFormLabel": "Written notice form",
+    "bcFormRtb7": "Official Form RTB-7",
+    "bcFormInformal": "Text / email / verbal notice",
+    "qcSectionFLabel": "Building rental history",
+    "qcStandard": "Over 5 years (TAL rent-fixing applies)",
+    "qcSectionF": "5 years or less — Section F checked",
+    "qcDisclosedLabel": "Section F max rent disclosed in lease (Bill 31)",
+    "qcLeaseTermLabel": "Lease duration",
+    "qcTerm12": "12 months or longer",
+    "qcTermUnder12": "Under 12 months / indeterminate",
+    "noticeDateLabel": "Notice Given / Received Date",
+    "effectiveDateLabel": "Proposed Effective / Renewal Date",
+    "lastIncreaseLabel": "Last Increase or Move-in Date (Optional)",
+    "clear": "Reset",
+    "verdictTitle": "Compliance Check",
+    "statusPass": "Within Guideline & Notice Rules",
+    "statusFail": "Non-Compliant / Action Needed",
+    "statusCaution": "Needs Review / Delayed Effective Date",
+    "statusExempt": "Guideline Exempt (Notice Rules Apply)",
+    "statusPending": "Enter Rent Figures",
+    "metricProposed": "Proposed Increase",
+    "metricGuideline": "Guideline / Benchmark",
+    "metricLeadTime": "Notice Lead Time",
+    "metricDeadline": "Key Notice Deadline",
+    "capSectionTitle": "1. Rent Cap & Exemption",
+    "noticeSectionTitle": "2. Written Notice & Timing",
+    "nextStepsTitle": "Practical Next Steps",
+    "copySummary": "Copy Summary",
+    "shareLink": "Share Link",
+    "copiedToast": "Summary copied to clipboard.",
+    "sharedToast": "Shareable link copied (no personal info).",
+    "resetToast": "Inputs cleared.",
+    "undoAction": "Undo",
+    "disclaimerTitle": "Reference Estimate Only — Not Legal Advice",
+    "disclaimerBody": "Calculations run 100% locally in your browser. No figures or dates leave your device. Confirm special cases (Above Guideline Increases, capital repairs, or municipal rules) directly with the provincial board.",
+    "sourcesLabel": "Official references: Ontario LTB (ontario.ca), BC RTB (gov.bc.ca), Quebec TAL (tal.gouv.qc.ca).",
+    "maxRentLabel": "Max guideline rent",
+    "overageLabel": "Above guideline by",
+    "daysUnit": "days",
+    "latestNoticePrefix": "Latest valid notice:",
+    "earliestEffectivePrefix": "Earliest lawful effective:",
+    "qcWindowPrefix": "Valid notice window:",
+    "qcReplyPrefix": "Tenant 1-month reply deadline:",
+    "intervalWarning": "Wait 12 months between increases. Earliest eligible date:",
+    "intervalOk": "12-month spacing satisfied.",
+    "formInvalidOn": "Informal notices are invalid in Ontario. Landlords must serve Form N1 (or Form N2 for post-Nov 15, 2018 exempt units).",
+    "formInvalidBc": "Text, verbal, or unauthorized email notices are invalid in BC. Landlords must serve official Form RTB-7.",
+    "onExemptNote": "Units first occupied after Nov 15, 2018 are exempt from Ontario's percentage cap, but landlords must still give 90 days' written notice and wait 12 months between increases.",
+    "onOtherExemptNote": "Rent-geared-to-income social housing, care homes, and certain shared accommodations are exempt from the RTA guideline.",
+    "bcExemptNote": "Non-profit RGI housing, housing co-ops, and exempted assisted living are excluded from BC's annual percentage limit.",
+    "qcSectionFNote": "Section F (<= 5-year building) exempts the unit from TAL rent-fixing if properly disclosed under Bill 31. If the tenant refuses the increase, they must vacate at lease end.",
+    "qcSectionFUndisclosed": "Under Bill 31 (Feb 2024+), Section F exemptions for new leases require disclosing the maximum rent in the lease. Missing disclosure may invalidate the exemption.",
+    "qcCapPass": "Proposed rent is within the TAL reference benchmark. Note that landlords may still submit building expense worksheets, and tenants have 1 month from receipt to accept, refuse and stay, or move out.",
+    "qcCapReview": "Exceeds the TAL base index. Unlike ON/BC, Quebec has no hard cap, but landlords must justify higher increases (taxes, insurance, major repairs) via TAL calculation if the tenant refuses within 1 month.",
+    "onCapPass": "Proposed rent is at or below Ontario's annual guideline.",
+    "onCapFail": "Exceeds Ontario's annual guideline without an LTB-approved Above Guideline Increase (AGI). Tenants do not have to pay the excess portion.",
+    "bcCapPass": "Proposed rent is at or below BC's annual limit (no rounding up past exact limit).",
+    "bcCapFail": "Exceeds BC's annual limit. Landlords cannot carry forward ('bank') unused increases from prior years or round up past the limit.",
+    "bcDelayedNote": "Under BC RTA s.42(4), late notice does not void the increase — it automatically delays the effective date to the earliest lawful date shown above. (Mailed notices add 5 deemed delivery days.)",
+    "qcEarlyNote": "Notice was sent earlier than the allowed 3–6 month (or 1–2 month) window before lease end. Early notices are generally invalid.",
+    "qcLateNote": "Notice was sent after the legal window closed. Under Quebec law, the lease renews automatically at the current rent.",
+    "qcWindowOk": "Notice falls within the statutory window. Tenant must respond within 1 month of receipt — silence counts as acceptance.",
+    "onNoticeOk": "Meets Ontario's 90-day written notice requirement.",
+    "onNoticeShort": "Less than 90 days' notice. Under Ontario's RTA, short notice is invalid and unenforceable.",
+    "bcNoticeOk": "Meets BC's 3 full calendar months' notice rule (assuming delivery on or before the date shown).",
+    "noIncreaseNote": "No rent increase proposed ($0 or decrease).",
+    "stepTenantCap": "Tenant: You may decline to pay any increase above the legal cap unless an LTB/RTB order or valid exemption applies.",
+    "stepTenantQc": "Tenant: Send a dated written refusal within 1 month of receipt if you wish to stay and contest the increase at the TAL.",
+    "stepLandlordNotice": "Landlord: Re-issue using the official provincial form with a compliant effective date and keep proof of service.",
+    "stepAllGood": "Both sides: Keep a copy of the signed/served notice and proof of delivery date for your records.",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help & Rules",
+    "close": "Close",
+    "guideTitle": "How It Works & Legal Notes",
+    "guideStep1Lead": "1. Pick province & rent:",
+    "guideStep1Body": "Select Ontario, British Columbia, or Quebec, choose the increase year, and enter current and proposed monthly rent in CAD.",
+    "guideStep2Lead": "2. Check exemptions:",
+    "guideStep2Body": "Ontario exempts units first occupied after Nov 15, 2018 from the percentage cap (90-day notice still applies). Quebec exempts buildings 5 years or newer under Section F (with Bill 31 max rent disclosure). BC has no blanket new-build exemption.",
+    "guideStep3Lead": "3. Verify notice dates:",
+    "guideStep3Body": "Ontario requires 90 days on Form N1. BC requires 3 full calendar months on Form RTB-7 (late notices auto-delay under s.42(4)). Quebec requires 3–6 months before a 12-month+ lease ends, and tenants have 1 month to reply.",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "feedback": "Report issue / suggestion / wish",
+    "moreApps": "More apps by TaiOne ↗",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online."
+  },
+  "fr": {
+    "name": "Français (Canada)",
+    "appName": "Plafond de loyer CA",
+    "regionBadge": "CA · ON · BC · QC",
+    "subtitle": "Vérifiez les indices provinciaux, exemptions et délais d’avis écrit (ON, BC, QC).",
+    "presetsLabel": "Exemples",
+    "presetOnCtrl": "ON · Contrôlé",
+    "presetOnExempt": "ON · Post-2018",
+    "presetBc": "BC · RTB-7",
+    "presetQc": "QC · TAL / Sec. F",
+    "inputsTitle": "Détails du bail",
+    "provinceLabel": "Province",
+    "provON": "Ontario (ON)",
+    "provBC": "Colombie-Britannique (BC)",
+    "provQC": "Québec (QC)",
+    "yearLabel": "Année d’augmentation",
+    "currentRentLabel": "Loyer mensuel actuel ($ CAD)",
+    "proposedRentLabel": "Loyer mensuel proposé ($ CAD)",
+    "fillMaxRent": "Appliquer le max légal",
+    "onOccupancyLabel": "Première occupation résidentielle",
+    "onPre2018": "Le ou avant le 15 nov. 2018 (Plafond applicable)",
+    "onPost2018": "Après le 15 nov. 2018 (Exempté du plafond)",
+    "onOtherExempt": "Logement social / soins (Exempté)",
+    "onFormLabel": "Formulaire d’avis écrit",
+    "onFormN1": "Formulaire officiel N1 (ou N2 si exempté)",
+    "onFormInformal": "Courriel / texto / lettre informelle",
+    "bcTenancyLabel": "Type de location",
+    "bcStandard": "Bail résidentiel standard (Plafond applicable)",
+    "bcExempt": "OSBL / coopérative / résidence assistée (Exempté)",
+    "bcFormLabel": "Formulaire d’avis écrit",
+    "bcFormRtb7": "Formulaire officiel RTB-7",
+    "bcFormInformal": "Texto / courriel / avis verbal",
+    "qcSectionFLabel": "Âge locatif de l’immeuble",
+    "qcStandard": "Plus de 5 ans (Critères du TAL applicables)",
+    "qcSectionF": "5 ans ou moins — Section F cochée",
+    "qcDisclosedLabel": "Loyer maximal indiqué à la section F (Loi 31)",
+    "qcLeaseTermLabel": "Durée du bail",
+    "qcTerm12": "12 mois ou plus",
+    "qcTermUnder12": "Moins de 12 mois / indéterminée",
+    "noticeDateLabel": "Date d’envoi / réception de l’avis",
+    "effectiveDateLabel": "Date de prise d’effet / renouvellement",
+    "lastIncreaseLabel": "Dernière hausse ou emménagement (Optionnel)",
+    "clear": "Réinitialiser",
+    "verdictTitle": "Résultat de conformité",
+    "statusPass": "Conforme à l’indice et aux délais",
+    "statusFail": "Non conforme / Action requise",
+    "statusCaution": "À vérifier / Prise d’effet reportée",
+    "statusExempt": "Exempté du plafond (Avis requis)",
+    "statusPending": "Entrez les montants du loyer",
+    "metricProposed": "Hausse proposée",
+    "metricGuideline": "Indice / Référence",
+    "metricLeadTime": "Délai de préavis",
+    "metricDeadline": "Échéance clé",
+    "capSectionTitle": "1. Plafond et exemption",
+    "noticeSectionTitle": "2. Avis écrit et délais",
+    "nextStepsTitle": "Prochaines étapes pratiques",
+    "copySummary": "Copier le résumé",
+    "shareLink": "Partager le lien",
+    "copiedToast": "Résumé copié dans le presse-papiers.",
+    "sharedToast": "Lien copié (aucune donnée personnelle).",
+    "resetToast": "Champs réinitialisés.",
+    "undoAction": "Annuler",
+    "disclaimerTitle": "Estimation informative — Pas un avis juridique",
+    "disclaimerBody": "Calcul 100 % local dans votre navigateur. Aucune donnée n’est transmise. Validez les cas particuliers (taxes, travaux majeurs, ordonnances) auprès du tribunal provincial.",
+    "sourcesLabel": "Sources officielles : Ontario LTB (ontario.ca), BC RTB (gov.bc.ca), Québec TAL (tal.gouv.qc.ca).",
+    "maxRentLabel": "Loyer maximal indicatif",
+    "overageLabel": "Dépassement de",
+    "daysUnit": "jours",
+    "latestNoticePrefix": "Dernier avis valide :",
+    "earliestEffectivePrefix": "Prise d’effet légale la plus tôt :",
+    "qcWindowPrefix": "Fenêtre légale d’avis :",
+    "qcReplyPrefix": "Délai de réponse du locataire (1 mois) :",
+    "intervalWarning": "Attendre 12 mois entre hausses. Date admissible :",
+    "intervalOk": "Intervalle de 12 mois respecté.",
+    "formInvalidOn": "Un avis informel est invalide en Ontario. Le locateur doit utiliser le formulaire N1 (ou N2 si exempté).",
+    "formInvalidBc": "Un avis par texto, verbal ou courriel non autorisé est invalide en C.-B. Le formulaire RTB-7 est requis.",
+    "onExemptNote": "Les logements occupés après le 15 nov. 2018 sont exemptés du plafond en %, mais l’avis écrit de 90 jours et l’intervalle de 12 mois restent obligatoires.",
+    "onOtherExemptNote": "Les logements sociaux (loyer indexé au revenu), maisons de soins et certains logements partagés sont exemptés du plafond.",
+    "bcExemptNote": "Les logements OSBL indexés au revenu, coopératives et résidences assistées sont exemptés de la limite annuelle de C.-B.",
+    "qcSectionFNote": "La section F (immeuble <= 5 ans) exempte le logement de la fixation par le TAL si le loyer maximal est divulgué (Loi 31). En cas de refus, le locataire doit quitter à la fin du bail.",
+    "qcSectionFUndisclosed": "Depuis la Loi 31 (févr. 2024), la section F exige d’inscrire le loyer maximal au bail. Son omission peut invalider l’exemption.",
+    "qcCapPass": "Le loyer proposé respecte l’indice de base du TAL. Le locataire dispose de 1 mois dès réception pour accepter, refuser et demeurer, ou quitter.",
+    "qcCapReview": "Dépasse l’indice de base du TAL. Le Québec n’a pas de plafond fixe, mais le locateur doit justifier la hausse (taxes, assurances, travaux) au TAL si le locataire refuse dans le mois.",
+    "onCapPass": "Le loyer proposé respecte le taux légal annuel de l’Ontario.",
+    "onCapFail": "Dépasse le taux légal de l’Ontario sans approbation AGI de la LTB. Le locataire n’est pas tenu de payer l’excédent.",
+    "bcCapPass": "Le loyer proposé respecte la limite annuelle de C.-B. (sans arrondir à la hausse).",
+    "bcCapFail": "Dépasse la limite de C.-B. Le report d’augmentations inutilisées et l’arrondissement excédentaire sont interdits.",
+    "bcDelayedNote": "Selon l’art. 42(4) du RTA (C.-B.), un avis tardif n’est pas nul : sa prise d’effet est automatiquement reportée à la date légale ci-dessus (+5 jours si envoyé par poste).",
+    "qcEarlyNote": "Avis envoyé trop tôt (avant la fenêtre de 3 à 6 mois ou 1 à 2 mois). Un avis prématuré est généralement invalide.",
+    "qcLateNote": "Avis envoyé hors délai. Au Québec, le bail est reconduit automatiquement au même loyer.",
+    "qcWindowOk": "Avis envoyé dans la fenêtre légale. Le locataire a 1 mois dès réception pour répondre — le silence vaut acceptation.",
+    "onNoticeOk": "Respecte le préavis écrit de 90 jours de l’Ontario.",
+    "onNoticeShort": "Préavis inférieur à 90 jours. En Ontario, un avis tardif est invalide et sans effet.",
+    "bcNoticeOk": "Respecte les 3 mois civils complets de C.-B. (si reçu au plus tard à la date indiquée).",
+    "noIncreaseNote": "Aucune hausse proposée (0 $ ou baisse).",
+    "stepTenantCap": "Locataire : Vous pouvez refuser de payer la portion dépassant le plafond légal sauf ordonnance ou exemption valide.",
+    "stepTenantQc": "Locataire : Transmettez un refus écrit daté dans le 1 mois suivant réception pour contester tout en demeurant dans le logement.",
+    "stepLandlordNotice": "Locateur : Réémettez l’avis avec le formulaire officiel et une date d’effet conforme en conservant une preuve de remise.",
+    "stepAllGood": "Pour les deux parties : Conservez une copie de l’avis et la preuve de la date de remise.",
+    "language": "Langue",
+    "auto": "Automatique",
+    "help": "Aide et règles",
+    "close": "Fermer",
+    "guideTitle": "Fonctionnement et notes légales",
+    "guideStep1Lead": "1. Province et montants :",
+    "guideStep1Body": "Sélectionnez Ontario, Colombie-Britannique ou Québec, l’année et les loyers mensuels en CAD.",
+    "guideStep2Lead": "2. Exemptions :",
+    "guideStep2Body": "L’Ontario exempte du plafond les logements occupés après le 15 nov. 2018 (préavis de 90 jours requis). Le Québec exempte les immeubles de 5 ans ou moins via la section F (loyer maximal divulgué selon la Loi 31). Aucune exemption générale pour constructions neuves en C.-B.",
+    "guideStep3Lead": "3. Délais d’avis :",
+    "guideStep3Body": "Ontario = 90 jours (Formulaire N1). C.-B. = 3 mois civils complets (RTB-7 ; report automatique selon art. 42(4)). Québec = 3 à 6 mois avant la fin d’un bail de 12 mois+, avec 1 mois de réponse.",
+    "pastTitle": "Historique des versions",
+    "pastCurrent": "Version actuelle",
+    "pastHint": "Ouvrez une version fixe dans un nouvel onglet avec ses propres réglages ou téléchargez le fichier HTML. La version actuelle reste inchangée.",
+    "openPast": "Ouvrir",
+    "savePast": "Télécharger",
+    "pastAll": "Voir toutes les versions",
+    "pastLoading": "Chargement…",
+    "pastEmpty": "Aucune version antérieure disponible.",
+    "pastUnavailable": "Vérifiez votre connexion et rouvrez l’historique.",
+    "installApple": "Dans Safari, touchez Partager → Sur l’écran d’accueil → Ajouter.",
+    "installAndroid": "Dans Chrome, ouvrez le menu ⋮, choisissez Installer ou Ajouter à l’écran d’accueil, puis suivez les instructions.",
+    "download": "Télécharger le fichier HTML hors ligne",
+    "browserUpdates": "Le navigateur recherche les mises à jour à chaque ouverture.",
+    "updates": "Pour mettre à jour l’application installée, choisissez « Rechercher et installer les mises à jour ». La mise à jour prendra effet à la prochaine ouverture.",
+    "downloadHelp": "Enregistre la version actuelle en HTML hors ligne sans mettre à jour l’application installée. Téléchargez à nouveau le fichier après la mise à jour.",
+    "fixedVersion": "Le fichier HTML ne se met jamais à jour automatiquement, même en ligne. Téléchargez-le à nouveau pour obtenir une version plus récente.",
+    "author": "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
+    "feedback": "Signaler un bug / suggestion / idée",
+    "moreApps": "Plus d’apps de TaiOne ↗",
+    "checkUpdate": "Rechercher et installer les mises à jour",
+    "checking": "Vérification…",
+    "latest": "La version est à jour.",
+    "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
+    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez."
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base] = tag.toLowerCase().replaceAll('_', '-').split('-');
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+// Provincial residential rent increase guidelines, exemptions, and notice rules (CA).
+// Sources: Ontario RTA/LTB (ontario.ca), BC RTA/RTB (gov.bc.ca), Quebec CCQ/TAL (tal.gouv.qc.ca).
+const PROVINCE_RULES = {
+  ON: {
+    code: 'ON',
+    nameEn: 'Ontario',
+    nameFr: 'Ontario',
+    statuteEn: 'Residential Tenancies Act (LTB)',
+    statuteFr: 'Loi sur la location à usage d’habitation (TAL / LTB)',
+    formRequired: 'Form N1',
+    noticeDays: 90,
+    minIntervalMonths: 12,
+    guidelines: {
+      2025: { rate: 2.5, official: true },
+      2026: { rate: 2.1, official: true },
+      2027: { rate: 1.9, official: true }
+    }
+  },
+  BC: {
+    code: 'BC',
+    nameEn: 'British Columbia',
+    nameFr: 'Colombie-Britannique',
+    statuteEn: 'Residential Tenancy Act (RTB)',
+    statuteFr: 'Residential Tenancy Act (RTB)',
+    formRequired: 'Form RTB-7',
+    noticeFullMonths: 3,
+    minIntervalMonths: 12,
+    guidelines: {
+      2025: { rate: 3.0, official: true },
+      2026: { rate: 2.3, official: true },
+      2027: { rate: 2.2, official: true }
+    }
+  },
+  QC: {
+    code: 'QC',
+    nameEn: 'Quebec',
+    nameFr: 'Québec',
+    statuteEn: 'Civil Code of Québec (TAL)',
+    statuteFr: 'Code civil du Québec (TAL)',
+    formRequired: 'Written lease modification notice',
+    guidelines: {
+      2025: { rate: 5.9, official: true, noteEn: 'TAL 2025 baseline projection (unheated)', noteFr: 'Indice de base TAL 2025 (non chauffé)' },
+      2026: { rate: 3.1, official: true, noteEn: 'TAL 2026 base index (effective Apr 2, 2026+)', noteFr: 'Indice de base TAL 2026 (dès le 2 avril 2026)' },
+      2027: { rate: 3.1, official: false, noteEn: '2027 TAL index pending (using 2026 3.1% reference)', noteFr: 'Indice TAL 2027 à venir (référence 2026 de 3,1 %)' }
+    }
+  }
+};
+
+function parseIsoDate(str) {
+  if (typeof str !== 'string') return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str.trim());
+  if (!m) return null;
+  const y = Number(m[1]);
+  const mo = Number(m[2]);
+  const d = Number(m[3]);
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  return { y, m: mo, d, ms: dt.getTime() };
+}
+
+function daysInMonthUtc(year, month1to12) {
+  return new Date(Date.UTC(year, month1to12, 0)).getUTCDate();
+}
+
+function formatUtcDate(ms) {
+  const dt = new Date(ms);
+  const y = dt.getUTCFullYear();
+  const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(dt.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function addDaysUtc(ms, days) {
+  return ms + days * 86_400_000;
+}
+
+function addMonthsUtc(parts, deltaMonths) {
+  const totalMonths = parts.y * 12 + (parts.m - 1) + deltaMonths;
+  const y = Math.floor(totalMonths / 12);
+  const m = (totalMonths % 12 + 12) % 12 + 1;
+  const d = Math.min(parts.d, daysInMonthUtc(y, m));
+  return { y, m, d, ms: Date.UTC(y, m - 1, d) };
+}
+
+function diffDaysUtc(laterMs, earlierMs) {
+  return Math.round((laterMs - earlierMs) / 86_400_000);
+}
+
+// BC RTA s.42: 3 full calendar months prior to effective date (e.g. July 1 -> March 31).
+function bcLatestReceiptDate(effectiveParts) {
+  const threeMonthsPrior = addMonthsUtc(effectiveParts, -3);
+  return addDaysUtc(threeMonthsPrior.ms, -1);
+}
+
+// BC RTA s.42(4): If notice is received late, compute earliest lawful effective date on same rent day.
+function bcEarliestLawfulEffectiveDate(noticeParts, rentDay) {
+  for (let offset = 3; offset <= 6; offset++) {
+    const candidateBase = addMonthsUtc({ y: noticeParts.y, m: noticeParts.m, d: 1 }, offset);
+    const d = Math.min(rentDay, daysInMonthUtc(candidateBase.y, candidateBase.m));
+    const candidate = { y: candidateBase.y, m: candidateBase.m, d, ms: Date.UTC(candidateBase.y, candidateBase.m - 1, d) };
+    const latestReceipt = bcLatestReceiptDate(candidate);
+    if (noticeParts.ms <= latestReceipt) {
+      return candidate.ms;
+    }
+  }
+  return addMonthsUtc(noticeParts, 4).ms;
+}
+
+function roundCents(val) {
+  return Math.round(val * 100) / 100;
+}
+
+// Floor to whole cents so BC max rent never exceeds the statutory percentage cap.
+function maxAllowableRent(currentRent, ratePct, province) {
+  const raw = currentRent * (1 + ratePct / 100);
+  if (province === 'BC') return Math.floor(raw * 100 + 1e-9) / 100;
+  return roundCents(raw);
+}
+
+function evaluateRentCheck(rawInput) {
+  const input = rawInput || {};
+  const province = Object.hasOwn(PROVINCE_RULES, input.province) ? input.province : 'ON';
+  const rules = PROVINCE_RULES[province];
+  const year = [2025, 2026, 2027].includes(Number(input.year)) ? Number(input.year) : 2026;
+  const gInfo = rules.guidelines[year];
+
+  const currentRent = Number(input.currentRent);
+  const proposedRent = Number(input.proposedRent);
+  const validAmounts = Number.isFinite(currentRent) && currentRent > 0 && Number.isFinite(proposedRent) && proposedRent >= 0;
+
+  const increaseDollar = validAmounts ? roundCents(proposedRent - currentRent) : 0;
+  const increasePct = validAmounts ? roundCents(((proposedRent - currentRent) / currentRent) * 100) : 0;
+  const maxLegalRent = validAmounts ? maxAllowableRent(currentRent, gInfo.rate, province) : 0;
+  const overageDollar = validAmounts ? roundCents(proposedRent - maxLegalRent) : 0;
+
+  const noticeParts = parseIsoDate(input.noticeDate);
+  const effectiveParts = parseIsoDate(input.effectiveDate);
+  const lastParts = parseIsoDate(input.lastIncreaseDate);
+
+  // Exemption check
+  let isExempt = false;
+  let exemptionReasonCode = 'none';
+  if (province === 'ON') {
+    if (input.onOccupancy === 'post2018') {
+      isExempt = true;
+      exemptionReasonCode = 'on_post2018';
+    } else if (input.onOccupancy === 'other_exempt') {
+      isExempt = true;
+      exemptionReasonCode = 'on_other_exempt';
+    }
+  } else if (province === 'BC') {
+    if (input.bcTenancy === 'exempt') {
+      isExempt = true;
+      exemptionReasonCode = 'bc_exempt';
+    }
+  } else if (province === 'QC') {
+    if (input.qcSectionF === 'section_f') {
+      isExempt = true;
+      exemptionReasonCode = input.qcMaxRentDisclosed === false ? 'qc_section_f_undisclosed' : 'qc_section_f';
+    }
+  }
+
+  // Cap check
+  let capStatus = 'pending';
+  if (validAmounts) {
+    if (increaseDollar <= 0) {
+      capStatus = 'no_increase';
+    } else if (isExempt) {
+      capStatus = exemptionReasonCode === 'qc_section_f_undisclosed' ? 'review' : 'exempt';
+    } else if (province === 'QC') {
+      capStatus = proposedRent <= maxLegalRent ? 'pass' : 'review';
+    } else {
+      capStatus = proposedRent <= maxLegalRent ? 'pass' : 'fail';
+    }
+  }
+
+  // Form check
+  let formValid = true;
+  if (province === 'ON' && input.onForm === 'informal') formValid = false;
+  if (province === 'BC' && input.bcForm === 'informal') formValid = false;
+
+  // Notice timing check
+  let noticeStatus = 'pending';
+  let noticeLeadDays = null;
+  let latestValidNoticeDate = null;
+  let earliestLawfulEffectiveDate = null;
+  let qcWindowStart = null;
+  let qcWindowEnd = null;
+  let qcTenantReplyDeadline = null;
+
+  if (noticeParts && effectiveParts) {
+    noticeLeadDays = diffDaysUtc(effectiveParts.ms, noticeParts.ms);
+    if (province === 'ON') {
+      latestValidNoticeDate = formatUtcDate(addDaysUtc(effectiveParts.ms, -90));
+      earliestLawfulEffectiveDate = formatUtcDate(addDaysUtc(noticeParts.ms, 90));
+      noticeStatus = noticeLeadDays >= 90 ? 'pass' : 'fail';
+    } else if (province === 'BC') {
+      const latestMs = bcLatestReceiptDate(effectiveParts);
+      latestValidNoticeDate = formatUtcDate(latestMs);
+      earliestLawfulEffectiveDate = formatUtcDate(bcEarliestLawfulEffectiveDate(noticeParts, effectiveParts.d));
+      noticeStatus = noticeParts.ms <= latestMs ? 'pass' : 'delayed';
+    } else if (province === 'QC') {
+      // QC notice period is counted backward from lease end (day before renewal/effective date, or same anchor).
+      const leaseTerm = input.qcLeaseTerm === 'under_12' ? 'under_12' : '12_plus';
+      const minMo = leaseTerm === 'under_12' ? 1 : 3;
+      const maxMo = leaseTerm === 'under_12' ? 2 : 6;
+      const winStart = addMonthsUtc(effectiveParts, -maxMo);
+      const winEnd = addMonthsUtc(effectiveParts, -minMo);
+      qcWindowStart = formatUtcDate(winStart.ms);
+      qcWindowEnd = formatUtcDate(winEnd.ms);
+      latestValidNoticeDate = qcWindowEnd;
+      qcTenantReplyDeadline = formatUtcDate(addMonthsUtc(noticeParts, 1).ms);
+      if (noticeParts.ms >= winStart.ms && noticeParts.ms <= winEnd.ms) {
+        noticeStatus = 'pass';
+      } else if (noticeParts.ms < winStart.ms) {
+        noticeStatus = 'early';
+      } else {
+        noticeStatus = 'fail';
+      }
+    }
+  } else if (effectiveParts) {
+    if (province === 'ON') {
+      latestValidNoticeDate = formatUtcDate(addDaysUtc(effectiveParts.ms, -90));
+    } else if (province === 'BC') {
+      latestValidNoticeDate = formatUtcDate(bcLatestReceiptDate(effectiveParts));
+    } else if (province === 'QC') {
+      const leaseTerm = input.qcLeaseTerm === 'under_12' ? 'under_12' : '12_plus';
+      qcWindowStart = formatUtcDate(addMonthsUtc(effectiveParts, leaseTerm === 'under_12' ? -2 : -6).ms);
+      qcWindowEnd = formatUtcDate(addMonthsUtc(effectiveParts, leaseTerm === 'under_12' ? -1 : -3).ms);
+      latestValidNoticeDate = qcWindowEnd;
+    }
+  }
+
+  // 12-month interval check (ON & BC)
+  let intervalStatus = 'na';
+  let earliestNextIncreaseDate = null;
+  if ((province === 'ON' || province === 'BC') && lastParts && effectiveParts) {
+    const minEligible = addMonthsUtc(lastParts, 12);
+    earliestNextIncreaseDate = formatUtcDate(minEligible.ms);
+    intervalStatus = effectiveParts.ms >= minEligible.ms ? 'pass' : 'fail';
+  }
+
+  // Overall verdict
+  let overallStatus = 'pending';
+  if (validAmounts) {
+    if (capStatus === 'fail' || noticeStatus === 'fail' || noticeStatus === 'early' || !formValid || intervalStatus === 'fail') {
+      overallStatus = 'fail';
+    } else if (noticeStatus === 'delayed' || capStatus === 'review') {
+      overallStatus = 'caution';
+    } else if (capStatus === 'exempt') {
+      overallStatus = noticeStatus === 'pending' ? 'exempt' : 'exempt';
+    } else if (noticeStatus === 'pass' || noticeStatus === 'pending') {
+      overallStatus = 'pass';
+    }
+  }
+
+  return {
+    province,
+    year,
+    guidelineRate: gInfo.rate,
+    guidelineOfficial: gInfo.official,
+    guidelineNoteEn: gInfo.noteEn || '',
+    guidelineNoteFr: gInfo.noteFr || '',
+    formRequired: rules.formRequired,
+    statuteEn: rules.statuteEn,
+    statuteFr: rules.statuteFr,
+    validAmounts,
+    currentRent: validAmounts ? roundCents(currentRent) : 0,
+    proposedRent: validAmounts ? roundCents(proposedRent) : 0,
+    increaseDollar,
+    increasePct,
+    maxLegalRent,
+    overageDollar,
+    isExempt,
+    exemptionReasonCode,
+    capStatus,
+    formValid,
+    noticeStatus,
+    noticeLeadDays,
+    latestValidNoticeDate,
+    earliestLawfulEffectiveDate,
+    qcWindowStart,
+    qcWindowEnd,
+    qcTenantReplyDeadline,
+    intervalStatus,
+    earliestNextIncreaseDate,
+    overallStatus
+  };
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = {
+    PROVINCE_RULES,
+    parseIsoDate,
+    formatUtcDate,
+    maxAllowableRent,
+    bcLatestReceiptDate,
+    bcEarliestLawfulEffectiveDate,
+    evaluateRentCheck
+  };
+}
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const langStorageKey = 'ca-rent-increase.language';
+const stateStorageKey = 'ca-rent-increase.state';
+const SCHEMA_VERSION = 1;
+
+const language = el('language');
+const dialog = document.querySelector('dialog');
+const toast = el('toast');
+const toastMsg = el('toastMsg');
+const toastUndo = el('toastUndo');
+let toastTimer = 0;
+let undoSnapshot = null;
+
+function showToast(message, durationMs = 1800, onUndo = null) {
+  if (!toast || !toastMsg) return;
+  clearTimeout(toastTimer);
+  toastMsg.textContent = String(message ?? '');
+  if (toastUndo) {
+    if (typeof onUndo === 'function') {
+      toastUndo.hidden = false;
+      toastUndo.onclick = () => {
+        hideToast();
+        onUndo();
+      };
+    } else {
+      toastUndo.hidden = true;
+      toastUndo.onclick = null;
+    }
+  }
+  if (typeof toast.showPopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    try { toast.showPopover(); } catch {}
+  }
+  toast.classList.add('show');
+  toastTimer = setTimeout(hideToast, durationMs);
+}
+
+function hideToast() {
+  if (!toast) return;
+  clearTimeout(toastTimer);
+  toast.classList.remove('show');
+  if (toastUndo) {
+    toastUndo.hidden = true;
+    toastUndo.onclick = null;
+  }
+  if (typeof toast.hidePopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+  }
+}
+
+// Global error escape hatch so corrupt state never leaves a dead screen.
+function showCrashBanner() {
+  const banner = el('crashFallback');
+  if (banner) banner.hidden = false;
+}
+window.addEventListener('error', showCrashBanner);
+window.addEventListener('unhandledrejection', showCrashBanner);
+el('recoverBtn').onclick = () => {
+  try { localStorage.removeItem('archive:ca-rent-increase:v002:' + stateStorageKey); } catch {}
+  el('crashFallback').hidden = true;
+  state = { ...DEFAULT_STATE };
+  syncFormControls();
+  renderEvaluation();
+};
+
+const DEFAULT_STATE = Object.freeze({
+  schemaVersion: SCHEMA_VERSION,
+  province: 'ON',
+  year: 2026,
+  currentRent: '2000',
+  proposedRent: '2042',
+  onOccupancy: 'pre2018',
+  onForm: 'N1',
+  bcTenancy: 'standard',
+  bcForm: 'RTB-7',
+  qcSectionF: 'standard',
+  qcMaxDisclosed: true,
+  qcLeaseTerm: '12_plus',
+  noticeDate: '2026-03-15',
+  effectiveDate: '2026-07-01',
+  lastIncreaseDate: ''
+});
+
+const PRESETS = {
+  onCtrl: {
+    province: 'ON', year: 2026, currentRent: '2200', proposedRent: '2246.20',
+    onOccupancy: 'pre2018', onForm: 'N1',
+    noticeDate: '2026-03-15', effectiveDate: '2026-07-01', lastIncreaseDate: '2025-07-01'
+  },
+  onExempt: {
+    province: 'ON', year: 2026, currentRent: '2500', proposedRent: '2850',
+    onOccupancy: 'post2018', onForm: 'N1',
+    noticeDate: '2026-05-01', effectiveDate: '2026-07-01', lastIncreaseDate: '2025-07-01'
+  },
+  bc: {
+    province: 'BC', year: 2026, currentRent: '2400', proposedRent: '2455.20',
+    bcTenancy: 'standard', bcForm: 'RTB-7',
+    noticeDate: '2026-03-31', effectiveDate: '2026-07-01', lastIncreaseDate: '2025-07-01'
+  },
+  qc: {
+    province: 'QC', year: 2026, currentRent: '1650', proposedRent: '1750',
+    qcSectionF: 'section_f', qcMaxDisclosed: true, qcLeaseTerm: '12_plus',
+    noticeDate: '2026-02-15', effectiveDate: '2026-07-01', lastIncreaseDate: ''
+  }
+};
+
+function sanitizeState(raw) {
+  const s = { ...DEFAULT_STATE };
+  if (!raw || typeof raw !== 'object') return s;
+  if (['ON', 'BC', 'QC'].includes(raw.province)) s.province = raw.province;
+  if ([2025, 2026, 2027].includes(Number(raw.year))) s.year = Number(raw.year);
+  if (raw.currentRent !== undefined && /^\d{0,7}(?:\.\d{0,2})?$/.test(String(raw.currentRent))) {
+    s.currentRent = String(raw.currentRent);
+  }
+  if (raw.proposedRent !== undefined && /^\d{0,7}(?:\.\d{0,2})?$/.test(String(raw.proposedRent))) {
+    s.proposedRent = String(raw.proposedRent);
+  }
+  if (['pre2018', 'post2018', 'other_exempt'].includes(raw.onOccupancy)) s.onOccupancy = raw.onOccupancy;
+  if (['N1', 'informal'].includes(raw.onForm)) s.onForm = raw.onForm;
+  if (['standard', 'exempt'].includes(raw.bcTenancy)) s.bcTenancy = raw.bcTenancy;
+  if (['RTB-7', 'informal'].includes(raw.bcForm)) s.bcForm = raw.bcForm;
+  if (['standard', 'section_f'].includes(raw.qcSectionF)) s.qcSectionF = raw.qcSectionF;
+  if (typeof raw.qcMaxDisclosed === 'boolean') s.qcMaxDisclosed = raw.qcMaxDisclosed;
+  else if (raw.qcMaxDisclosed === '0' || raw.qcMaxDisclosed === 'false') s.qcMaxDisclosed = false;
+  if (['12_plus', 'under_12'].includes(raw.qcLeaseTerm)) s.qcLeaseTerm = raw.qcLeaseTerm;
+  for (const dk of ['noticeDate', 'effectiveDate', 'lastIncreaseDate']) {
+    if (typeof raw[dk] === 'string' && (raw[dk] === '' || parseIsoDate(raw[dk]))) {
+      s[dk] = raw[dk];
+    }
+  }
+  return s;
+}
+
+function loadStateFromHash() {
+  if (!location.hash || location.hash.length < 2) return null;
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (!p.has('prov') && !p.has('cur')) return null;
+  return sanitizeState({
+    province: p.get('prov'),
+    year: p.get('yr'),
+    currentRent: p.get('cur'),
+    proposedRent: p.get('prop'),
+    onOccupancy: p.get('occ'),
+    onForm: p.get('onf'),
+    bcTenancy: p.get('bct'),
+    bcForm: p.get('bcf'),
+    qcSectionF: p.get('qcf'),
+    qcMaxDisclosed: p.get('qcd'),
+    qcLeaseTerm: p.get('qct'),
+    noticeDate: p.get('nd') ?? '',
+    effectiveDate: p.get('ed') ?? '',
+    lastIncreaseDate: p.get('ld') ?? ''
+  });
+}
+
+function loadSavedState() {
+  const fromHash = loadStateFromHash();
+  if (fromHash) return fromHash;
+  try {
+    const raw = localStorage.getItem('archive:ca-rent-increase:v002:' + stateStorageKey);
+    if (!raw) return { ...DEFAULT_STATE };
+    return sanitizeState(JSON.parse(raw));
+  } catch {
+    return { ...DEFAULT_STATE };
+  }
+}
+
+let state = loadSavedState();
+
+function persistState() {
+  try {
+    localStorage.setItem('archive:ca-rent-increase:v002:' + stateStorageKey, JSON.stringify({ ...state, schemaVersion: SCHEMA_VERSION }));
+  } catch {}
+}
+
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+try { choice ||= matchLanguage(localStorage.getItem('archive:ca-rent-increase:v002:' + langStorageKey)); } catch {}
+el('version').textContent = RELEASE + ' · Beta by TaiOne';
+language.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+function activeLang() {
+  return choice || detectLanguage(navigator.languages, navigator.language);
+}
+
+function fmtMoney(n) {
+  return '$' + Number(n || 0).toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function fmtPct(n) {
+  return Number(n || 0).toFixed(2) + '%';
+}
+
+function syncFormControls() {
+  for (const btn of document.querySelectorAll('[data-prov]')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.prov === state.province));
+  }
+  for (const btn of document.querySelectorAll('[data-year]')) {
+    btn.setAttribute('aria-pressed', String(Number(btn.dataset.year) === state.year));
+  }
+  el('currentRent').value = state.currentRent;
+  el('proposedRent').value = state.proposedRent;
+  el('onOccupancy').value = state.onOccupancy;
+  el('onForm').value = state.onForm;
+  el('bcTenancy').value = state.bcTenancy;
+  el('bcForm').value = state.bcForm;
+  el('qcSectionF').value = state.qcSectionF;
+  el('qcMaxDisclosed').checked = Boolean(state.qcMaxDisclosed);
+  el('qcLeaseTerm').value = state.qcLeaseTerm;
+  el('noticeDate').value = state.noticeDate;
+  el('effectiveDate').value = state.effectiveDate;
+  el('lastIncreaseDate').value = state.lastIncreaseDate;
+
+  el('onFields').hidden = state.province !== 'ON';
+  el('bcFields').hidden = state.province !== 'BC';
+  el('qcFields').hidden = state.province !== 'QC';
+  el('qcDisclosedWrap').hidden = !(state.province === 'QC' && state.qcSectionF === 'section_f');
+  el('lastIncreaseWrap').hidden = state.province === 'QC';
+}
+
+let lastEvaluation = null;
+
+function renderEvaluation() {
+  const code = activeLang();
+  const t = messages[code];
+  const res = evaluateRentCheck({
+    province: state.province,
+    year: state.year,
+    currentRent: state.currentRent,
+    proposedRent: state.proposedRent,
+    onOccupancy: state.onOccupancy,
+    onForm: state.onForm,
+    bcTenancy: state.bcTenancy,
+    bcForm: state.bcForm,
+    qcSectionF: state.qcSectionF,
+    qcMaxRentDisclosed: state.qcMaxDisclosed,
+    qcLeaseTerm: state.qcLeaseTerm,
+    noticeDate: state.noticeDate,
+    effectiveDate: state.effectiveDate,
+    lastIncreaseDate: state.lastIncreaseDate
+  });
+  lastEvaluation = res;
+
+  // Max guideline quick hint
+  el('maxRentHint').textContent = res.validAmounts
+    ? `${t.maxRentLabel}: ${fmtMoney(res.maxLegalRent)} (${res.guidelineRate}%)`
+    : `${res.guidelineRate}%`;
+
+  // Status badge
+  const badge = el('statusBadge');
+  badge.className = 'status-pill status-' + res.overallStatus;
+  const statusMap = {
+    pass: t.statusPass,
+    fail: t.statusFail,
+    caution: t.statusCaution,
+    exempt: t.statusExempt,
+    pending: t.statusPending
+  };
+  badge.textContent = statusMap[res.overallStatus] || t.statusPending;
+
+  // Metrics
+  if (res.validAmounts) {
+    const sign = res.increaseDollar >= 0 ? '+' : '-';
+    const absD = Math.abs(res.increaseDollar);
+    const absP = Math.abs(res.increasePct);
+    el('metricProposedVal').textContent = `${sign}${fmtMoney(absD)} (${sign}${fmtPct(absP)})`;
+  } else {
+    el('metricProposedVal').textContent = '—';
+  }
+  el('metricGuidelineVal').textContent = res.validAmounts
+    ? `${res.guidelineRate}% · ${fmtMoney(res.maxLegalRent)}`
+    : `${res.guidelineRate}%`;
+
+  if (res.noticeLeadDays !== null) {
+    el('metricLeadVal').textContent = `${res.noticeLeadDays} ${t.daysUnit}`;
+  } else {
+    el('metricLeadVal').textContent = '—';
+  }
+
+  if (res.province === 'QC' && res.qcWindowStart && res.qcWindowEnd) {
+    el('metricDeadlineVal').textContent = `${res.qcWindowStart} → ${res.qcWindowEnd}`;
+  } else if (res.latestValidNoticeDate) {
+    el('metricDeadlineVal').textContent = res.latestValidNoticeDate;
+  } else {
+    el('metricDeadlineVal').textContent = '—';
+  }
+
+  // Cap & exemption narrative
+  const capParts = [];
+  if (!res.validAmounts) {
+    capParts.push(t.statusPending);
+  } else if (res.capStatus === 'no_increase') {
+    capParts.push(t.noIncreaseNote);
+  } else if (res.exemptionReasonCode === 'on_post2018') {
+    capParts.push(t.onExemptNote);
+  } else if (res.exemptionReasonCode === 'on_other_exempt') {
+    capParts.push(t.onOtherExemptNote);
+  } else if (res.exemptionReasonCode === 'bc_exempt') {
+    capParts.push(t.bcExemptNote);
+  } else if (res.exemptionReasonCode === 'qc_section_f') {
+    capParts.push(t.qcSectionFNote);
+  } else if (res.exemptionReasonCode === 'qc_section_f_undisclosed') {
+    capParts.push(t.qcSectionFUndisclosed);
+  } else if (res.province === 'ON') {
+    capParts.push(res.capStatus === 'pass' ? t.onCapPass : t.onCapFail);
+  } else if (res.province === 'BC') {
+    capParts.push(res.capStatus === 'pass' ? t.bcCapPass : t.bcCapFail);
+  } else if (res.province === 'QC') {
+    capParts.push(res.capStatus === 'pass' ? t.qcCapPass : t.qcCapReview);
+    const gNote = code === 'fr' ? res.guidelineNoteFr : res.guidelineNoteEn;
+    if (gNote) capParts.push(gNote);
+  }
+  if (res.validAmounts && res.overageDollar > 0 && !res.isExempt) {
+    capParts.push(`${t.overageLabel} ${fmtMoney(res.overageDollar)}.`);
+  }
+  el('capDetail').textContent = capParts.join(' ');
+
+  // Notice & timing narrative
+  const noticeParts = [];
+  if (!res.formValid) {
+    noticeParts.push(res.province === 'ON' ? t.formInvalidOn : t.formInvalidBc);
+  }
+  if (res.province === 'ON') {
+    if (res.noticeStatus === 'pass') noticeParts.push(t.onNoticeOk);
+    else if (res.noticeStatus === 'fail') noticeParts.push(t.onNoticeShort);
+    if (res.latestValidNoticeDate) noticeParts.push(`${t.latestNoticePrefix} ${res.latestValidNoticeDate}.`);
+    if (res.noticeStatus === 'fail' && res.earliestLawfulEffectiveDate) {
+      noticeParts.push(`${t.earliestEffectivePrefix} ${res.earliestLawfulEffectiveDate}.`);
+    }
+  } else if (res.province === 'BC') {
+    if (res.noticeStatus === 'pass') noticeParts.push(t.bcNoticeOk);
+    else if (res.noticeStatus === 'delayed') noticeParts.push(t.bcDelayedNote);
+    if (res.latestValidNoticeDate) noticeParts.push(`${t.latestNoticePrefix} ${res.latestValidNoticeDate}.`);
+    if (res.noticeStatus === 'delayed' && res.earliestLawfulEffectiveDate) {
+      noticeParts.push(`${t.earliestEffectivePrefix} ${res.earliestLawfulEffectiveDate}.`);
+    }
+  } else if (res.province === 'QC') {
+    if (res.noticeStatus === 'pass') noticeParts.push(t.qcWindowOk);
+    else if (res.noticeStatus === 'early') noticeParts.push(t.qcEarlyNote);
+    else if (res.noticeStatus === 'fail') noticeParts.push(t.qcLateNote);
+    if (res.qcWindowStart && res.qcWindowEnd) {
+      noticeParts.push(`${t.qcWindowPrefix} ${res.qcWindowStart} – ${res.qcWindowEnd}.`);
+    }
+    if (res.qcTenantReplyDeadline) {
+      noticeParts.push(`${t.qcReplyPrefix} ${res.qcTenantReplyDeadline}.`);
+    }
+  }
+  el('noticeDetail').textContent = noticeParts.join(' ');
+
+  const intervalEl = el('intervalDetail');
+  if (res.intervalStatus === 'fail') {
+    intervalEl.hidden = false;
+    intervalEl.textContent = `${t.intervalWarning} ${res.earliestNextIncreaseDate}.`;
+  } else if (res.intervalStatus === 'pass') {
+    intervalEl.hidden = false;
+    intervalEl.textContent = t.intervalOk;
+  } else {
+    intervalEl.hidden = true;
+    intervalEl.textContent = '';
+  }
+
+  // Next steps
+  const steps = [];
+  if (res.capStatus === 'fail') steps.push(t.stepTenantCap);
+  if (res.province === 'QC' && !res.isExempt && res.validAmounts && res.increaseDollar > 0) {
+    steps.push(t.stepTenantQc);
+  }
+  if (!res.formValid || res.noticeStatus === 'fail' || res.noticeStatus === 'early' || res.noticeStatus === 'delayed' || res.intervalStatus === 'fail') {
+    steps.push(t.stepLandlordNotice);
+  }
+  steps.push(t.stepAllGood);
+
+  const list = el('nextStepsList');
+  list.replaceChildren();
+  for (const s of steps) {
+    const li = document.createElement('li');
+    li.textContent = s;
+    list.append(li);
+  }
+}
+
+function translate() {
+  const code = activeLang();
+  const t = messages[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = 'ltr';
+  language.options[0].textContent = t.auto;
+  language.value = choice || 'auto';
+  for (const id of ['language', 'help', 'close']) el(id).setAttribute('aria-label', t[id]);
+  for (const node of document.querySelectorAll('[data-text]')) {
+    const val = t[node.dataset.text];
+    if (val !== undefined) node.textContent = val;
+  }
+  const fb = el('feedback');
+  if (fb) {
+    const ver = typeof RELEASE === 'string' ? RELEASE : '';
+    const params = new URLSearchParams({ app: 'ca-rent-increase', v: ver, lang: code });
+    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  }
+  renderEvaluation();
+}
+
+function buildShareUrl() {
+  const params = new URLSearchParams({
+    prov: state.province,
+    yr: String(state.year),
+    cur: state.currentRent || '0',
+    prop: state.proposedRent || '0',
+    occ: state.onOccupancy,
+    onf: state.onForm,
+    bct: state.bcTenancy,
+    bcf: state.bcForm,
+    qcf: state.qcSectionF,
+    qcd: state.qcMaxDisclosed ? '1' : '0',
+    qct: state.qcLeaseTerm
+  });
+  if (state.noticeDate) params.set('nd', state.noticeDate);
+  if (state.effectiveDate) params.set('ed', state.effectiveDate);
+  if (state.lastIncreaseDate && state.province !== 'QC') params.set('ld', state.lastIncreaseDate);
+  const base = location.protocol === 'file:' ? 'https://peterkuo.github.io/ca-rent-increase/' : location.origin + location.pathname;
+  return `${base}#${params.toString()}`;
+}
+
+function buildSummaryText() {
+  const code = activeLang();
+  const t = messages[code];
+  const r = lastEvaluation || evaluateRentCheck(state);
+  const lines = [
+    `${t.appName} (${r.province} · ${r.year})`,
+    `${t.metricProposed}: ${fmtMoney(r.currentRent)} -> ${fmtMoney(r.proposedRent)} (${r.increaseDollar >= 0 ? '+' : '-'}${fmtMoney(Math.abs(r.increaseDollar))}, ${r.increasePct.toFixed(2)}%)`,
+    `${t.metricGuideline}: ${r.guidelineRate}% (${t.maxRentLabel}: ${fmtMoney(r.maxLegalRent)})`,
+    `${t.verdictTitle}: ${el('statusBadge').textContent}`,
+    el('capDetail').textContent,
+    el('noticeDetail').textContent,
+    `— ${t.disclaimerTitle} (${r.province === 'ON' ? r.statuteEn : r.province === 'BC' ? r.statuteEn : r.statuteFr})`
+  ];
+  return lines.filter(Boolean).join('\n');
+}
+
+async function copyTextSafe(text) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.append(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+function updateAndRender(patch) {
+  state = sanitizeState({ ...state, ...patch });
+  syncFormControls();
+  persistState();
+  renderEvaluation();
+}
+
+// Wire controls
+for (const id of ['provON', 'provBC', 'provQC']) {
+  const btn = el(id);
+  btn.onclick = () => updateAndRender({ province: btn.dataset.prov });
+}
+for (const id of ['yr2025', 'yr2026', 'yr2027']) {
+  const btn = el(id);
+  btn.onclick = () => updateAndRender({ year: Number(btn.dataset.year) });
+}
+el('currentRent').oninput = e => updateAndRender({ currentRent: e.target.value });
+el('proposedRent').oninput = e => updateAndRender({ proposedRent: e.target.value });
+el('onOccupancy').onchange = e => updateAndRender({ onOccupancy: e.target.value });
+el('onForm').onchange = e => updateAndRender({ onForm: e.target.value });
+el('bcTenancy').onchange = e => updateAndRender({ bcTenancy: e.target.value });
+el('bcForm').onchange = e => updateAndRender({ bcForm: e.target.value });
+el('qcSectionF').onchange = e => updateAndRender({ qcSectionF: e.target.value });
+el('qcMaxDisclosed').onchange = e => updateAndRender({ qcMaxDisclosed: e.target.checked });
+el('qcLeaseTerm').onchange = e => updateAndRender({ qcLeaseTerm: e.target.value });
+el('noticeDate').onchange = e => updateAndRender({ noticeDate: e.target.value });
+el('effectiveDate').onchange = e => updateAndRender({ effectiveDate: e.target.value });
+el('lastIncreaseDate').onchange = e => updateAndRender({ lastIncreaseDate: e.target.value });
+
+el('fillMax').onclick = () => {
+  const cur = Number(state.currentRent);
+  if (!Number.isFinite(cur) || cur <= 0) return;
+  const rate = PROVINCE_RULES[state.province].guidelines[state.year].rate;
+  const maxRent = maxAllowableRent(cur, rate, state.province);
+  updateAndRender({ proposedRent: maxRent.toFixed(2) });
+};
+
+el('presetOnCtrl').onclick = () => updateAndRender(PRESETS.onCtrl);
+el('presetOnExempt').onclick = () => updateAndRender(PRESETS.onExempt);
+el('presetBc').onclick = () => updateAndRender(PRESETS.bc);
+el('presetQc').onclick = () => updateAndRender(PRESETS.qc);
+
+el('reset').onclick = () => {
+  const t = messages[activeLang()];
+  undoSnapshot = { ...state };
+  state = { ...DEFAULT_STATE, currentRent: '', proposedRent: '', noticeDate: '', effectiveDate: '', lastIncreaseDate: '' };
+  syncFormControls();
+  persistState();
+  renderEvaluation();
+  showToast(t.resetToast, 4000, () => {
+    if (undoSnapshot) {
+      updateAndRender(undoSnapshot);
+      undoSnapshot = null;
+    }
+  });
+};
+
+el('copySummary').onclick = async () => {
+  const t = messages[activeLang()];
+  const ok = await copyTextSafe(buildSummaryText());
+  if (ok) showToast(t.copiedToast);
+};
+
+el('shareLink').onclick = async () => {
+  const t = messages[activeLang()];
+  const url = buildShareUrl();
+  const summary = buildSummaryText();
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share({ title: t.appName, text: summary, url });
+      return;
+    } catch (err) {
+      if (err?.name === 'AbortError') return;
+    }
+  }
+  const ok = await copyTextSafe(url);
+  if (ok) showToast(t.sharedToast);
+};
+
+language.onchange = () => {
+  choice = matchLanguage(language.value);
+  try {
+    if (choice) localStorage.setItem('archive:ca-rent-increase:v002:' + langStorageKey, choice);
+    else localStorage.removeItem('archive:ca-rent-increase:v002:' + langStorageKey);
+  } catch {}
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+  }
+  translate();
+};
+
+window.addEventListener('languagechange', () => { if (!choice) translate(); });
+el('help').onclick = () => dialog.showModal();
+document.addEventListener('keydown', e => {
+  if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+    if (!dialog.open) dialog.showModal();
+  }
+});
+
+syncFormControls();
+translate();
+</script>
+<script>
+(function enableDownload() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const link = document.createElement('a');
+  link.href = location.pathname;
+  link.download = 'ca-rent-increase-' + RELEASE + '.html';
+  link.dataset.text = 'download';
+  link.textContent = messages[document.documentElement.lang].download;
+  document.querySelector('dialog footer')?.prepend(link);
+  document.addEventListener('keydown',event=>{
+    if (event.defaultPrevented || !event.cancelable || event.altKey || event.shiftKey ||
+        event.ctrlKey===event.metaKey || event.key.toLowerCase()!=='s') return;
+    event.preventDefault();
+    if (!event.repeat) link.click();
+  });
+})();
+</script>
+</body>
+</html>
